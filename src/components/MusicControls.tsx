@@ -14,7 +14,8 @@ export function MusicControls({ compact = false }: { compact?: boolean }) {
           max={1}
           step={0.01}
           value={volume}
-          onChange={(event) => setVolume(Number(event.target.value))}
+          onInput={(event) => setVolume(Number(event.currentTarget.value))}
+          onChange={(event) => setVolume(Number(event.currentTarget.value))}
           aria-label="Volume"
         />
       </label>

@@ -91,7 +91,6 @@ function PlayerApp() {
         <section className={`lcd ${stage === "sleep" ? "is-asleep" : ""} ${stage === "boot" ? "is-booting" : ""}`}>
           <div className="lcd-glass" aria-hidden="true" />
           <div className="lcd-world" aria-hidden="true">
-            <div className="lcd-sun" />
             <div className="lcd-city" />
             <div className="lcd-water" />
           </div>

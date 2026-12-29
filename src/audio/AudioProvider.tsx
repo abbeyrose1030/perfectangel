@@ -37,6 +37,8 @@ type AudioContextValue = {
   setMusicOn: (on: boolean) => void;
 };
 
+type WebkitWindow = Window & { webkitAudioContext?: typeof AudioContext };
+
 const AudioCtx = createContext<AudioContextValue | null>(null);
 
 function trackById(id: string) {
@@ -65,10 +67,17 @@ function writeStored(value: StoredMusic) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
 }
 
+function audioContextConstructor() {
+  return window.AudioContext || (window as WebkitWindow).webkitAudioContext;
+}
+
 export function AudioProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRef = useRef<number | null>(null);
   const startedRef = useRef(false);
+  const webAudioRef = useRef<AudioContext | null>(null);
+  const gainRef = useRef<GainNode | null>(null);
+  const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
   const stored = useMemo(() => readStored(), []);
 
   const [trackId, setTrackIdState] = useState(trackById(stored.trackId).id);
@@ -80,12 +89,59 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
   const track = trackById(trackId);
 
-  const applyOutput = useCallback((nextVolume: number, nextMuted: boolean) => {
+  const connectGraph = useCallback((audio: HTMLAudioElement) => {
+    const Ctor = audioContextConstructor();
+    if (!Ctor) return;
+    if (!webAudioRef.current || !gainRef.current) {
+      const ctx = new Ctor();
+      const gain = ctx.createGain();
+      gain.connect(ctx.destination);
+      webAudioRef.current = ctx;
+      gainRef.current = gain;
+    }
+    if (audio.dataset.perfectAngelGraph === "true") return;
+    try {
+      sourceRef.current?.disconnect();
+    } catch {
+      // The previous source may already be disconnected.
+    }
+    const source = webAudioRef.current.createMediaElementSource(audio);
+    source.connect(gainRef.current);
+    sourceRef.current = source;
+    audio.dataset.perfectAngelGraph = "true";
+  }, []);
+
+  const resumeGraph = useCallback(async () => {
+    const ctx = webAudioRef.current;
+    if (ctx && ctx.state === "suspended") {
+      try {
+        await ctx.resume();
+      } catch {
+        // Playback can still fall back to the media element volume.
+      }
+    }
+  }, []);
+
+  const writeLevel = useCallback((level: number) => {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.muted = nextMuted;
-    audio.volume = nextMuted ? 0 : nextVolume;
+    if (gainRef.current) {
+      audio.volume = 1;
+      gainRef.current.gain.value = level;
+      return;
+    }
+    audio.volume = level;
   }, []);
+
+  const applyOutput = useCallback(
+    (nextVolume: number, nextMuted: boolean) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      audio.muted = nextMuted;
+      writeLevel(nextMuted ? 0 : nextVolume);
+    },
+    [writeLevel],
+  );
 
   const stopFade = useCallback(() => {
     if (fadeRef.current !== null) {
@@ -99,15 +155,15 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       const audio = audioRef.current;
       if (!audio) return;
       stopFade();
-      const start = audio.volume;
+      const start = gainRef.current ? gainRef.current.gain.value : audio.volume;
       const startedAt = performance.now();
       fadeRef.current = window.setInterval(() => {
         const t = Math.min(1, (performance.now() - startedAt) / FADE_MS);
-        audio.volume = start + (target - start) * t;
+        writeLevel(start + (target - start) * t);
         if (t >= 1) stopFade();
       }, 40);
     },
-    [stopFade],
+    [stopFade, writeLevel],
   );
 
   useEffect(() => {
@@ -122,6 +178,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     audio.dataset.perfectAngelTheme = "true";
     document.body.appendChild(audio);
     audioRef.current = audio;
+    connectGraph(audio);
 
     const onCanPlay = () => {
       setReady(true);
@@ -142,9 +199,8 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     audio.load();
 
     if (startedRef.current) {
-      audio.muted = muted;
-      audio.volume = muted ? 0 : volume;
-      void audio.play().catch(() => setPlaying(false));
+      applyOutput(volume, muted);
+      void resumeGraph().then(() => audio.play().catch(() => setPlaying(false)));
     }
 
     return () => {
@@ -154,10 +210,16 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       audio.removeEventListener("error", onError);
       audio.removeEventListener("play", onPlay);
       audio.removeEventListener("pause", onPause);
+      try {
+        sourceRef.current?.disconnect();
+      } catch {
+        // Ignore disconnect errors during teardown.
+      }
+      sourceRef.current = null;
       audio.remove();
       audioRef.current = null;
     };
-  }, [stopFade, track.src]);
+  }, [applyOutput, connectGraph, resumeGraph, stopFade, track.src]);
 
   useEffect(() => {
     writeStored({ volume, muted, trackId });
@@ -184,35 +246,42 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       return;
     }
     startedRef.current = true;
+    connectGraph(audio);
+    await resumeGraph();
     audio.muted = muted;
-    audio.volume = 0;
+    writeLevel(0);
     try {
       await audio.play();
       if (!muted) fadeTo(volume);
     } catch {
       setPlaying(false);
     }
-  }, [fadeTo, missing, muted, volume]);
+  }, [connectGraph, fadeTo, missing, muted, resumeGraph, volume, writeLevel]);
 
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
     if (!audio || missing) return;
     if (audio.paused) {
       applyOutput(volume, muted);
-      void audio.play();
+      void resumeGraph().then(() => audio.play().catch(() => setPlaying(false)));
     } else {
       audio.pause();
     }
-  }, [applyOutput, missing, muted, volume]);
+  }, [applyOutput, missing, muted, resumeGraph, volume]);
 
   const toggleMute = useCallback(() => {
     setMuted((current) => !current);
   }, []);
 
-  const setVolume = useCallback((value: number) => {
-    const next = Math.min(1, Math.max(0, value));
-    setVolumeState(next);
-  }, []);
+  const setVolume = useCallback(
+    (value: number) => {
+      const next = Math.min(1, Math.max(0, value));
+      stopFade();
+      setVolumeState(next);
+      if (startedRef.current) applyOutput(next, muted);
+    },
+    [applyOutput, muted, stopFade],
+  );
 
   const setTrackId = useCallback((id: string) => {
     setTrackIdState(trackById(id).id);
