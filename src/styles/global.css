@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme="scheme-1"] {
   --mist: #f1ecf2;
   --pearl: #f8fcfe;
   --silver: #d7e2e8;
@@ -10,11 +11,150 @@
   --ink-soft: #4d6a74;
   --glow: rgba(150, 224, 236, 0.75);
   --shadow: rgba(58, 96, 110, 0.3);
+  --page: #c5e4ee;
+  --sky-top: #9fd4ea;
+  --sky-mid: #c9edd8;
+  --sky-bot: #eef6cf;
+  --bokeh-b: rgba(255, 232, 206, 0.75);
+  --bokeh-c: rgba(176, 226, 204, 0.85);
+  --device-a: rgba(226, 238, 242, 0.72);
+  --device-b: rgba(186, 210, 220, 0.78);
+  --device-top: #f7fbfc;
+  --device-bot: #c5d5dc;
+  --device-ring: rgba(214, 228, 234, 0.55);
+  --lcd-top: #8fd0ea;
+  --lcd-mid: #c8eef0;
+  --lcd-bot: #e7f6d8;
+  --lcd-ink: #1b3a34;
+  --lcd-city: rgba(120, 176, 168, 0.18);
+  --lcd-water: rgba(110, 186, 196, 0.28);
+  --sleep-top: #10282f;
+  --sleep-mid: #173f3c;
+  --sleep-bot: #1d3d34;
+  --sleep-ink: #e7fffa;
+  --power-top: #86e6da;
+  --power-bot: #2f9f94;
+  --power-glow: rgba(120, 240, 220, 0.7);
+  --btn-ink: #35545e;
+  --btn-bot: #d3e1e7;
+  --btn-edge: #8ea3ad;
+  --wheel-hi: #fbfdfe;
+  --wheel-mid: #d7e4e9;
+  --wheel-bot: #b3c6ce;
+  --wheel-ink: #5d7680;
+  --slider: #8fd0e0;
+  --slider-end: #d7eef4;
+  --menu-select: rgba(214, 240, 236, 0.88);
+  --card: rgba(214, 240, 236, 0.38);
+  --input: rgba(232, 248, 250, 0.78);
+  --wordmark-filter: brightness(0) saturate(100%) invert(27%) sepia(16%) saturate(800%) hue-rotate(152deg);
   --tap: 48px;
   color: var(--ink);
   font-family: Nunito, "Avenir Next", "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+[data-theme="scheme-2"] {
+  --mist: #f8ece8;
+  --pearl: #fff8f4;
+  --silver: #f0d8d0;
+  --silver-deep: #c49286;
+  --aqua: #f3b7a4;
+  --sky: #f0b8c8;
+  --leaf: #f0c9a0;
+  --ink: #5a3a42;
+  --ink-soft: #8a5d66;
+  --glow: rgba(255, 186, 168, 0.75);
+  --shadow: rgba(140, 86, 78, 0.28);
+  --page: #f6d5c8;
+  --sky-top: #ffd0b8;
+  --sky-mid: #ffd6e4;
+  --sky-bot: #ffe8c8;
+  --bokeh-b: rgba(255, 214, 176, 0.8);
+  --bokeh-c: rgba(255, 196, 206, 0.85);
+  --device-a: rgba(255, 236, 230, 0.78);
+  --device-b: rgba(240, 196, 186, 0.78);
+  --device-top: #fff8f5;
+  --device-bot: #efcfc6;
+  --device-ring: rgba(244, 214, 206, 0.7);
+  --lcd-top: #ffc8b4;
+  --lcd-mid: #ffdce6;
+  --lcd-bot: #ffe8c4;
+  --lcd-ink: #5a3a42;
+  --lcd-city: rgba(214, 150, 132, 0.2);
+  --lcd-water: rgba(232, 160, 150, 0.28);
+  --sleep-top: #3a2428;
+  --sleep-mid: #5a3038;
+  --sleep-bot: #4a2c28;
+  --sleep-ink: #fff1ea;
+  --power-top: #ffc2b0;
+  --power-bot: #e08978;
+  --power-glow: rgba(255, 176, 156, 0.75);
+  --btn-ink: #6a4450;
+  --btn-bot: #f0d4cc;
+  --btn-edge: #c49286;
+  --wheel-hi: #fffaf8;
+  --wheel-mid: #f3ddd6;
+  --wheel-bot: #e0b8ae;
+  --wheel-ink: #8a5d66;
+  --slider: #f3b7a4;
+  --slider-end: #ffe0d6;
+  --menu-select: rgba(255, 232, 224, 0.92);
+  --card: rgba(255, 228, 220, 0.42);
+  --input: rgba(255, 244, 240, 0.86);
+  --wordmark-filter: brightness(0) saturate(100%) invert(28%) sepia(22%) saturate(900%) hue-rotate(314deg);
+}
+
+[data-theme="scheme-3"] {
+  --mist: #f3eef8;
+  --pearl: #fbf8ff;
+  --silver: #ddd4ea;
+  --silver-deep: #9a8bb0;
+  --aqua: #c4b0e4;
+  --sky: #b9a4dc;
+  --leaf: #cbb8e8;
+  --ink: #3d3154;
+  --ink-soft: #6a5b82;
+  --glow: rgba(196, 176, 232, 0.78);
+  --shadow: rgba(86, 70, 120, 0.28);
+  --page: #ddd0ee;
+  --sky-top: #d4c4f0;
+  --sky-mid: #eadcf8;
+  --sky-bot: #f3e8ff;
+  --bokeh-b: rgba(232, 210, 255, 0.8);
+  --bokeh-c: rgba(206, 186, 236, 0.85);
+  --device-a: rgba(240, 232, 250, 0.78);
+  --device-b: rgba(206, 192, 226, 0.78);
+  --device-top: #fbf8ff;
+  --device-bot: #d4c8e4;
+  --device-ring: rgba(220, 210, 236, 0.7);
+  --lcd-top: #cbb8ee;
+  --lcd-mid: #e4d8f6;
+  --lcd-bot: #f0e6ff;
+  --lcd-ink: #3d3154;
+  --lcd-city: rgba(150, 130, 186, 0.2);
+  --lcd-water: rgba(168, 148, 206, 0.28);
+  --sleep-top: #241c34;
+  --sleep-mid: #3a2c52;
+  --sleep-bot: #2c2440;
+  --sleep-ink: #f6f0ff;
+  --power-top: #d4c0f0;
+  --power-bot: #8d74b8;
+  --power-glow: rgba(196, 176, 232, 0.75);
+  --btn-ink: #4c3d68;
+  --btn-bot: #ddd4ea;
+  --btn-edge: #9a8bb0;
+  --wheel-hi: #fdfbff;
+  --wheel-mid: #e4dcee;
+  --wheel-bot: #c4b6d6;
+  --wheel-ink: #6a5b82;
+  --slider: #c4b0e4;
+  --slider-end: #eee6f8;
+  --menu-select: rgba(236, 228, 248, 0.92);
+  --card: rgba(228, 218, 244, 0.42);
+  --input: rgba(246, 240, 255, 0.86);
+  --wordmark-filter: brightness(0) saturate(100%) invert(24%) sepia(18%) saturate(900%) hue-rotate(230deg);
 }
 
 * { box-sizing: border-box; }
@@ -24,7 +164,7 @@ html, body, #root { min-height: 100%; }
 body {
   margin: 0;
   min-height: 100dvh;
-  background: #c5e4ee;
+  background: var(--page);
   color: var(--ink);
 }
 
@@ -60,7 +200,7 @@ button { cursor: pointer; }
 .sky-wash {
   background:
     radial-gradient(900px 520px at 50% -8%, #ffffff 0%, transparent 52%),
-    linear-gradient(180deg, #9fd4ea 0%, #c9edd8 46%, #eef6cf 100%);
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 46%, var(--sky-bot) 100%);
 }
 
 .bokeh { filter: blur(16px); opacity: 0.6; }
@@ -69,11 +209,11 @@ button { cursor: pointer; }
   animation: drift 18s ease-in-out infinite;
 }
 .bokeh-b {
-  background: radial-gradient(circle at 82% 18%, rgba(255, 232, 206, 0.75) 0 30px, transparent 32px);
+  background: radial-gradient(circle at 82% 18%, var(--bokeh-b) 0 30px, transparent 32px);
   animation: drift 22s ease-in-out infinite reverse;
 }
 .bokeh-c {
-  background: radial-gradient(circle at 64% 80%, rgba(176, 226, 204, 0.85) 0 58px, transparent 60px);
+  background: radial-gradient(circle at 64% 80%, var(--bokeh-c) 0 58px, transparent 60px);
   animation: drift 26s ease-in-out infinite;
 }
 
@@ -106,12 +246,12 @@ button { cursor: pointer; }
   padding: 14px 14px 16px;
   border-radius: 46px;
   background:
-    linear-gradient(145deg, rgba(255,255,255,0.92), rgba(226, 238, 242, 0.72) 38%, rgba(186, 210, 220, 0.78)),
-    linear-gradient(180deg, #f7fbfc, #c5d5dc);
+    linear-gradient(145deg, rgba(255,255,255,0.92), var(--device-a) 38%, var(--device-b) 78%),
+    linear-gradient(180deg, var(--device-top), var(--device-bot));
   border: 1px solid rgba(255,255,255,0.85);
   box-shadow:
     0 28px 50px var(--shadow),
-    0 0 0 8px rgba(214, 228, 234, 0.55),
+    0 0 0 8px var(--device-ring),
     inset 0 2px 0 rgba(255,255,255,0.98),
     inset 0 -14px 28px rgba(130, 160, 172, 0.2),
     inset 10px 0 18px rgba(255,255,255,0.28),
@@ -149,7 +289,7 @@ button { cursor: pointer; }
   width: auto;
   max-width: 62%;
   object-fit: contain;
-  filter: brightness(0) saturate(100%) invert(27%) sepia(16%) saturate(800%) hue-rotate(152deg);
+  filter: var(--wordmark-filter);
 }
 
 .logo-mark,
@@ -207,10 +347,10 @@ button { cursor: pointer; }
   overflow: auto;
   border-radius: 26px;
   padding: 16px;
-  color: #1b3a34;
+  color: var(--lcd-ink);
   background:
     linear-gradient(180deg, rgba(255,255,255,0.22), transparent 28%),
-    linear-gradient(180deg, #8fd0ea 0%, #c8eef0 42%, #e7f6d8 100%);
+    linear-gradient(180deg, var(--lcd-top) 0%, var(--lcd-mid) 42%, var(--lcd-bot) 100%);
   box-shadow:
     inset 0 0 0 3px rgba(236, 246, 248, 0.7),
     inset 0 0 0 6px rgba(120, 160, 172, 0.28),
@@ -249,7 +389,7 @@ button { cursor: pointer; }
   bottom: 54px;
   height: 78px;
   background:
-    linear-gradient(180deg, transparent, rgba(120, 176, 168, 0.18)),
+    linear-gradient(180deg, transparent, var(--lcd-city)),
     linear-gradient(90deg,
       transparent 0 8%, #9ec9c0 8% 14%, transparent 14% 18%,
       #b7d7c8 18% 28%, transparent 28% 33%,
@@ -268,15 +408,15 @@ button { cursor: pointer; }
   bottom: 0;
   height: 58px;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), rgba(110, 186, 196, 0.28)),
+    linear-gradient(180deg, rgba(255,255,255,0.18), var(--lcd-water)),
     repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 18px, transparent 18px 36px);
 }
 
 .lcd.is-asleep {
   display: grid;
   place-items: center;
-  background: linear-gradient(180deg, #10282f, #173f3c 58%, #1d3d34);
-  color: #e7fffa;
+  background: linear-gradient(180deg, var(--sleep-top), var(--sleep-mid) 58%, var(--sleep-bot));
+  color: var(--sleep-ink);
   box-shadow:
     inset 0 0 0 3px rgba(180, 220, 220, 0.18),
     inset 0 0 50px rgba(90, 200, 190, 0.16),
@@ -325,9 +465,9 @@ button { cursor: pointer; }
   gap: 10px;
   border: 0;
   border-radius: 999px;
-  color: #e9fffb;
-  background: linear-gradient(180deg, #86e6da, #2f9f94);
-  box-shadow: 0 0 24px rgba(120, 240, 220, 0.7), inset 0 1px 0 rgba(255,255,255,0.55);
+  color: #fffaf8;
+  background: linear-gradient(180deg, var(--power-top), var(--power-bot));
+  box-shadow: 0 0 24px var(--power-glow), inset 0 1px 0 rgba(255,255,255,0.55);
   animation: power-glow 2.8s ease-in-out infinite;
 }
 
@@ -394,31 +534,23 @@ button { cursor: pointer; }
 
 .player-menu button.is-selected,
 .player-menu button:focus-visible {
-  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(214, 240, 236, 0.88));
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), var(--menu-select));
   box-shadow: 0 0 0 2px rgba(70, 150, 160, 0.28);
   outline: none;
 }
 
 .music-controls {
   display: grid;
-  grid-template-columns: auto auto 1fr;
-  gap: 8px;
-  align-items: center;
+  gap: 6px;
 }
 
-.track-picker {
-  grid-column: 1 / -1;
-}
-
-.track-picker select {
-  width: 100%;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 14px;
-  color: #35545e;
-  background: linear-gradient(180deg, #ffffff, #d3e1e7);
-  box-shadow: 0 2px 0 #8ea3ad, inset 0 1px 0 #fff;
+.music-off {
+  margin: 0;
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--ink-soft);
 }
 
 .hw-btn, .wheel-center {
@@ -427,17 +559,17 @@ button { cursor: pointer; }
   padding: 0 14px;
   border: 0;
   border-radius: 14px;
-  color: #35545e;
-  background: linear-gradient(180deg, #ffffff, #d3e1e7);
-  box-shadow: 0 2px 0 #8ea3ad, inset 0 1px 0 #fff;
+  color: var(--btn-ink);
+  background: linear-gradient(180deg, #ffffff, var(--btn-bot));
+  box-shadow: 0 2px 0 var(--btn-edge), inset 0 1px 0 #fff;
 }
 
 .hw-btn:active, .wheel-center:active, .power-btn:active {
   transform: translateY(1px);
-  box-shadow: 0 1px 0 #8ea3ad, inset 0 2px 4px rgba(80,110,120,0.18);
+  box-shadow: 0 1px 0 var(--btn-edge), inset 0 2px 4px rgba(80,110,120,0.18);
 }
 
-.hw-btn.primary { background: linear-gradient(180deg, #eefcff, #b7e0ea); }
+.hw-btn.primary { background: linear-gradient(180deg, #ffffff, var(--aqua)); }
 
 .volume-wrap input {
   width: 100%;
@@ -448,7 +580,7 @@ button { cursor: pointer; }
 .volume-wrap input::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #8fd0e0, #d7eef4);
+  background: linear-gradient(90deg, var(--slider), var(--slider-end));
   box-shadow: inset 0 1px 2px rgba(70,110,120,0.25);
 }
 .volume-wrap input::-webkit-slider-thumb {
@@ -462,7 +594,6 @@ button { cursor: pointer; }
 }
 
 .music-missing {
-  grid-column: 1 / -1;
   margin: 0;
   font-size: 0.75rem;
   color: var(--ink-soft);
@@ -475,7 +606,7 @@ button { cursor: pointer; }
   width: min(52vw, 188px);
   height: min(52vw, 188px);
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #fbfdfe 0 26%, #d7e4e9 64%, #b3c6ce 100%);
+  background: radial-gradient(circle at 50% 40%, var(--wheel-hi) 0 26%, var(--wheel-mid) 64%, var(--wheel-bot) 100%);
   box-shadow:
     inset 0 2px 6px rgba(255,255,255,0.95),
     inset 0 -10px 18px rgba(110, 140, 150, 0.28),
@@ -487,7 +618,7 @@ button { cursor: pointer; }
   position: absolute;
   border: 0;
   background: transparent;
-  color: #5d7680;
+  color: var(--wheel-ink);
   font-family: "Share Tech Mono", ui-monospace, monospace;
   font-size: 0.78rem;
 }
@@ -503,8 +634,8 @@ button { cursor: pointer; }
   height: 76px;
   margin: -38px 0 0 -38px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #ffffff, #d5e2e8);
-  box-shadow: 0 2px 0 #8ea3ad, inset 0 1px 0 #fff;
+  background: linear-gradient(180deg, #ffffff, var(--btn-bot));
+  box-shadow: 0 2px 0 var(--btn-edge), inset 0 1px 0 #fff;
 }
 
 .wheel-hint { margin: 0; font-size: 0.72rem; color: var(--ink-soft); }
@@ -521,7 +652,7 @@ button { cursor: pointer; }
   padding: 0 14px;
   border: 0;
   border-radius: 16px;
-  background: rgba(232, 248, 250, 0.78);
+  background: var(--input);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.85), inset 0 8px 16px rgba(140, 200, 210, 0.12);
 }
@@ -537,7 +668,7 @@ button { cursor: pointer; }
 .glass-card {
   padding: 14px;
   border-radius: 18px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(214, 240, 236, 0.38));
+  background: linear-gradient(180deg, rgba(255,255,255,0.5), var(--card));
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 18px rgba(90, 140, 150, 0.08);
 }
 
@@ -614,6 +745,122 @@ button { cursor: pointer; }
   gap: 8px;
 }
 
+.diary-page {
+  min-height: 360px;
+  padding: 18px 18px 12px 28px;
+  border-radius: 8px 18px 18px 8px;
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(90deg, transparent 18px, rgba(214, 120, 130, 0.35) 18px, rgba(214, 120, 130, 0.35) 20px, transparent 20px),
+    repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      rgba(150, 176, 196, 0.55) 31px,
+      rgba(150, 176, 196, 0.55) 32px
+    );
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.8),
+    8px 10px 24px rgba(90, 70, 60, 0.12);
+}
+
+.diary-date {
+  margin: 0 0 8px;
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.diary-page textarea {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  padding: 0;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: Nunito, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  line-height: 32px;
+  outline: none;
+}
+
+.todo-list, .subtask-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.todo-card { display: grid; gap: 10px; }
+
+.todo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+}
+
+.todo-row input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--power-bot);
+}
+
+.todo-row.is-sub { padding-left: 18px; }
+.todo-row .is-done { text-decoration: line-through; opacity: 0.62; }
+
+.subtask-bar input { min-height: 40px; }
+
+.settings-block { display: grid; gap: 12px; }
+.settings-block h2 { font-size: 1.05rem; }
+
+.scheme-list { display: grid; gap: 8px; }
+.scheme-btn { width: 100%; text-transform: lowercase; }
+.scheme-btn.is-selected { box-shadow: 0 0 0 2px var(--aqua), 0 2px 0 var(--btn-edge); }
+
+.toggle-switch {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--btn-ink);
+  background: linear-gradient(180deg, #ffffff, var(--btn-bot));
+  box-shadow: 0 2px 0 var(--btn-edge), inset 0 1px 0 #fff;
+  text-transform: lowercase;
+}
+
+.toggle-knob {
+  width: 46px;
+  height: 28px;
+  border-radius: 999px;
+  background: #c5d0d6;
+  position: relative;
+}
+
+.toggle-knob::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(60, 80, 90, 0.28);
+}
+
+.toggle-switch.is-on .toggle-knob { background: var(--power-bot); }
+.toggle-switch.is-on .toggle-knob::after { left: 21px; }
+
+.volume-wrap { width: 100%; }
+
 .device.is-slim {
   width: min(100%, 980px);
   min-height: calc(100dvh - 24px);
@@ -630,8 +877,8 @@ button { cursor: pointer; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes power-glow {
-  0%, 100% { box-shadow: 0 0 16px rgba(120,240,220,0.45), inset 0 1px 0 rgba(255,255,255,0.55); }
-  50% { box-shadow: 0 0 32px rgba(120,240,220,0.9), inset 0 1px 0 rgba(255,255,255,0.55); }
+  0%, 100% { box-shadow: 0 0 16px var(--power-glow), inset 0 1px 0 rgba(255,255,255,0.55); }
+  50% { box-shadow: 0 0 32px var(--power-glow), inset 0 1px 0 rgba(255,255,255,0.55); }
 }
 @keyframes screen-wake {
   0% { filter: brightness(0.25); }

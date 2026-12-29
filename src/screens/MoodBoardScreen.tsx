@@ -1,87 +1,46 @@
-import { useState, type FormEvent } from "react";
-import { PinterestBoard } from "../components/PinterestBoard";
-import { normalizeBoardUrl, readSavedBoardUrl, saveBoardUrl } from "../pinterest/boardUrl";
+import { useEffect, useState } from "react";
+
+const JOURNAL_KEY = "perfect-angel-journal";
+
+function readJournal() {
+  try {
+    return localStorage.getItem(JOURNAL_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
 
 export function MoodBoardScreen() {
-  const [boardUrl, setBoardUrl] = useState(readSavedBoardUrl);
-  const [draft, setDraft] = useState(boardUrl);
-  const [editing, setEditing] = useState(!boardUrl);
-  const [error, setError] = useState("");
+  const [entry, setEntry] = useState(readJournal);
+  const today = new Date().toLocaleDateString([], {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    const next = normalizeBoardUrl(draft);
-    if (!next) {
-      setError("Paste the public board link, like pinterest.com/name/board.");
-      return;
-    }
-    saveBoardUrl(next);
-    setBoardUrl(next);
-    setDraft(next);
-    setEditing(false);
-    setError("");
-  };
+  useEffect(() => {
+    localStorage.setItem(JOURNAL_KEY, entry);
+  }, [entry]);
 
   return (
-    <div className="inner-screen mood-screen">
+    <div className="inner-screen diary-screen">
       <div className="inner-heading">
         <p className="lcd-kicker">mood board</p>
-        <h1>Collect the world</h1>
+        <h1>Dear diary</h1>
       </div>
-
-      {boardUrl && !editing ? (
-        <>
-          <div className="mood-toolbar">
-            <button
-              type="button"
-              className="hw-btn"
-              onClick={() => {
-                setDraft(boardUrl);
-                setEditing(true);
-              }}
-            >
-              Change board
-            </button>
-            <a className="hw-btn primary pinterest-open" href={boardUrl} target="_blank" rel="noreferrer">
-              Open in Pinterest
-            </a>
-          </div>
-          <PinterestBoard url={boardUrl} />
-        </>
-      ) : null}
-
-      {editing ? (
-        <div className="pin-prompt-layer">
-          <form className="pin-prompt" onSubmit={submit}>
-            <p className="lcd-kicker">pinterest</p>
-            <h2>Enter URL to Pinterest board</h2>
-            <p>Use a public board link. Pins refresh from Pinterest each time this opens.</p>
-            <label className="sr-only" htmlFor="pinterest-board-url">
-              Pinterest board URL
-            </label>
-            <input
-              id="pinterest-board-url"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder="https://www.pinterest.com/name/board/"
-              inputMode="url"
-              autoCapitalize="none"
-              autoCorrect="off"
-            />
-            {error ? <p className="pin-prompt-error">{error}</p> : null}
-            <div className="pin-prompt-actions">
-              {boardUrl ? (
-                <button type="button" className="hw-btn" onClick={() => setEditing(false)}>
-                  Cancel
-                </button>
-              ) : null}
-              <button type="submit" className="hw-btn primary">
-                Load board
-              </button>
-            </div>
-          </form>
-        </div>
-      ) : null}
+      <article className="diary-page">
+        <p className="diary-date">{today}</p>
+        <label className="sr-only" htmlFor="diary-entry">
+          Diary entry
+        </label>
+        <textarea
+          id="diary-entry"
+          value={entry}
+          onChange={(event) => setEntry(event.target.value)}
+          placeholder="Write on the lines..."
+          spellCheck
+        />
+      </article>
     </div>
   );
 }

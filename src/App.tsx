@@ -5,15 +5,16 @@ import { LogoLoop } from "./components/LogoLoop";
 import { MusicControls } from "./components/MusicControls";
 import { IdeasScreen } from "./screens/IdeasScreen";
 import { MoodBoardScreen } from "./screens/MoodBoardScreen";
-import { SoonScreen } from "./screens/SoonScreen";
+import { SettingsScreen } from "./screens/SettingsScreen";
+import { TodoScreen } from "./screens/TodoScreen";
 
 type Stage = "sleep" | "boot" | "awake";
-type Screen = "home" | "ideas" | "mood" | "chat" | "settings";
+type Screen = "home" | "ideas" | "mood" | "todo" | "settings";
 
 const MENU: { id: Exclude<Screen, "home">; label: string; hint: string }[] = [
   { id: "ideas", label: "Ideas", hint: "Capture a spark" },
-  { id: "mood", label: "Mood Board", hint: "Collect the world" },
-  { id: "chat", label: "Angel Chat", hint: "Think out loud" },
+  { id: "mood", label: "Mood Board", hint: "Dear diary" },
+  { id: "todo", label: "To-do", hint: "Check things off" },
   { id: "settings", label: "Settings", hint: "Music and more" },
 ];
 
@@ -22,7 +23,7 @@ function prefersReducedMotion() {
 }
 
 function PlayerApp() {
-  const { startFromGesture, playing, missing, muted, track } = useAudio();
+  const { startFromGesture, playing, missing, muted, track, togglePlay, nextTrack } = useAudio();
   const [stage, setStage] = useState<Stage>("sleep");
   const [screen, setScreen] = useState<Screen>("home");
   const [selected, setSelected] = useState(0);
@@ -140,12 +141,8 @@ function PlayerApp() {
 
           {stage === "awake" && screen === "ideas" ? <IdeasScreen /> : null}
           {stage === "awake" && screen === "mood" ? <MoodBoardScreen /> : null}
-          {stage === "awake" && screen === "chat" ? (
-            <SoonScreen title="Angel Chat" copy="The ChatGPT handoff arrives in a later phase." />
-          ) : null}
-          {stage === "awake" && screen === "settings" ? (
-            <SoonScreen title="Settings" copy="Choose a song below. The rest of Settings comes later." />
-          ) : null}
+          {stage === "awake" && screen === "todo" ? <TodoScreen /> : null}
+          {stage === "awake" && screen === "settings" ? <SettingsScreen /> : null}
         </section>
 
         {stage === "awake" ? (
@@ -156,7 +153,9 @@ function PlayerApp() {
                 onPrev={() => setSelected((value) => (value + MENU.length - 1) % MENU.length)}
                 onNext={() => setSelected((value) => (value + 1) % MENU.length)}
                 onSelect={openSelected}
-                onMenu={() => setScreen("home")}
+                onSkip={nextTrack}
+                onPlayPause={togglePlay}
+                playing={playing}
               />
             ) : null}
           </>

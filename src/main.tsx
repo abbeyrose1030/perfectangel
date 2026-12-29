@@ -6,10 +6,18 @@ import "@fontsource/nunito/700.css";
 import "@fontsource/share-tech-mono/400.css";
 import "./styles/global.css";
 import App from "./App";
+import { ThemeProvider } from "./theme/ThemeProvider";
+
+const storedTheme = localStorage.getItem("perfect-angel-theme");
+if (storedTheme === "scheme-2" || storedTheme === "scheme-3" || storedTheme === "scheme-1") {
+  document.documentElement.dataset.theme = storedTheme;
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
   </StrictMode>,
 );
 

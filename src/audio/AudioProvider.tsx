@@ -33,6 +33,8 @@ type AudioContextValue = {
   toggleMute: () => void;
   setVolume: (value: number) => void;
   setTrackId: (id: string) => void;
+  nextTrack: () => void;
+  setMusicOn: (on: boolean) => void;
 };
 
 const AudioCtx = createContext<AudioContextValue | null>(null);
@@ -210,11 +212,21 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   const setVolume = useCallback((value: number) => {
     const next = Math.min(1, Math.max(0, value));
     setVolumeState(next);
-    if (next > 0) setMuted(false);
   }, []);
 
   const setTrackId = useCallback((id: string) => {
     setTrackIdState(trackById(id).id);
+  }, []);
+
+  const nextTrack = useCallback(() => {
+    setTrackIdState((current) => {
+      const index = TRACKS.findIndex((item) => item.id === current);
+      return TRACKS[(index + 1) % TRACKS.length].id;
+    });
+  }, []);
+
+  const setMusicOn = useCallback((on: boolean) => {
+    setMuted(!on);
   }, []);
 
   const value = useMemo(
@@ -231,12 +243,16 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       toggleMute,
       setVolume,
       setTrackId,
+      nextTrack,
+      setMusicOn,
     }),
     [
       missing,
       muted,
+      nextTrack,
       playing,
       ready,
+      setMusicOn,
       setTrackId,
       setVolume,
       startFromGesture,

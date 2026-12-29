@@ -40,7 +40,7 @@ The three songs live in `SONGS/` and appear in the app as:
 - `song 2`
 - `song 3`
 
-Use the song menu under the player controls to switch tracks.
+The fast-forward button on the click wheel switches between the three songs.
 
 ## Logo animation
 
@@ -50,18 +50,13 @@ The looping heart logo comes from `LOGO ANIMATION.mov`. The app uses web copies 
 
 This is a web app. After it is hosted, Paige can open it in Safari or Chrome and use **Add to Home Screen**. That comes in the last phase.
 
-## Mood Board and Pinterest
+## Mood Board, to-do, and settings
 
-Mood Board uses Pinterest's official board widget. There is no Pinterest login.
+Mood Board is a lined diary. To-do holds checkboxes and smaller steps under each task. Settings can turn music on or off and switch among three color schemes.
 
-1. Open Mood Board.
-2. Paste the public board link, such as `https://www.pinterest.com/name/board/`.
-3. The pins load from Pinterest. Opening the app again refreshes them.
-
-The board must be public. Private boards will not show in the widget.
+Ideas, diary pages, to-dos, the current song, volume, and color scheme stay on this device.
 
 ## Phase 1 limits
 
 - No login yet
-- Ideas and the Pinterest board link stay on this device only
-- Photo uploads, Angel Chat, and most of Settings are still later
+- Saved notes stay in this browser only

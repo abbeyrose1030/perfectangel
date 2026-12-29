@@ -4,7 +4,9 @@ type ClickWheelProps = {
   onPrev: () => void;
   onNext: () => void;
   onSelect: () => void;
-  onMenu: () => void;
+  onSkip: () => void;
+  onPlayPause: () => void;
+  playing: boolean;
 };
 
 function angleFromCenter(element: HTMLElement, clientX: number, clientY: number) {
@@ -14,7 +16,14 @@ function angleFromCenter(element: HTMLElement, clientX: number, clientY: number)
   return Math.atan2(y, x);
 }
 
-export function ClickWheel({ onPrev, onNext, onSelect, onMenu }: ClickWheelProps) {
+export function ClickWheel({
+  onPrev,
+  onNext,
+  onSelect,
+  onSkip,
+  onPlayPause,
+  playing,
+}: ClickWheelProps) {
   const wheelRef = useRef<HTMLDivElement>(null);
   const lastAngle = useRef<number | null>(null);
   const travel = useRef(0);
@@ -62,8 +71,8 @@ export function ClickWheel({ onPrev, onNext, onSelect, onMenu }: ClickWheelProps
         role="group"
         aria-label="Click wheel"
       >
-        <button type="button" className="wheel-label menu" onClick={onMenu}>
-          MENU
+        <button type="button" className="wheel-label menu" onClick={onSkip} aria-label="Next song">
+          ▶▶
         </button>
         <button type="button" className="wheel-label prev" onClick={onPrev} aria-label="Previous">
           ◀︎
@@ -71,8 +80,13 @@ export function ClickWheel({ onPrev, onNext, onSelect, onMenu }: ClickWheelProps
         <button type="button" className="wheel-label next" onClick={onNext} aria-label="Next">
           ▶︎
         </button>
-        <button type="button" className="wheel-label play" onClick={onSelect} aria-label="Select">
-          ▶︎❚❚
+        <button
+          type="button"
+          className="wheel-label play"
+          onClick={onPlayPause}
+          aria-label={playing ? "Pause music" : "Play music"}
+        >
+          {playing ? "❚❚" : "▶︎"}
         </button>
         <button type="button" className="wheel-center" onClick={onSelect}>
           Select

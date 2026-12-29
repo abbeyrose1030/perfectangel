@@ -32,7 +32,7 @@ function readIdeas(): Idea[] {
     const raw = localStorage.getItem(IDEAS_KEY);
     if (!raw) return SAMPLE;
     const parsed = JSON.parse(raw) as Idea[];
-    return Array.isArray(parsed) && parsed.length ? parsed : SAMPLE;
+    return Array.isArray(parsed) ? parsed : SAMPLE;
   } catch {
     return SAMPLE;
   }
