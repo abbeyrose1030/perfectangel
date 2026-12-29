@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { useState, type FormEvent } from "react";
 import { PinterestBoard } from "../components/PinterestBoard";
 import { normalizeBoardUrl, readSavedBoardUrl, saveBoardUrl } from "../pinterest/boardUrl";
 
