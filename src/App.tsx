@@ -11,11 +11,11 @@ import { TodoScreen } from "./screens/TodoScreen";
 type Stage = "sleep" | "boot" | "awake";
 type Screen = "home" | "ideas" | "mood" | "todo" | "settings";
 
-const MENU: { id: Exclude<Screen, "home">; label: string; hint: string }[] = [
-  { id: "ideas", label: "Ideas", hint: "Capture a spark" },
-  { id: "mood", label: "Mood Board", hint: "Dear diary" },
-  { id: "todo", label: "To-do", hint: "Check things off" },
-  { id: "settings", label: "Settings", hint: "Music and more" },
+const MENU: { id: Exclude<Screen, "home">; label: string }[] = [
+  { id: "ideas", label: "Ideas" },
+  { id: "mood", label: "Mood Board" },
+  { id: "todo", label: "To-do" },
+  { id: "settings", label: "Settings" },
 ];
 
 function prefersReducedMotion() {
@@ -58,6 +58,8 @@ function PlayerApp() {
   const openSelected = () => {
     setScreen(MENU[selected].id);
   };
+
+  const goHome = () => setScreen("home");
 
   const inner = screen !== "home";
 
@@ -130,8 +132,7 @@ function PlayerApp() {
                         setScreen(item.id);
                       }}
                     >
-                      <span>{item.label}</span>
-                      <small>{item.hint}</small>
+                      {item.label}
                     </button>
                   </li>
                 ))}
@@ -139,10 +140,10 @@ function PlayerApp() {
             </div>
           ) : null}
 
-          {stage === "awake" && screen === "ideas" ? <IdeasScreen /> : null}
-          {stage === "awake" && screen === "mood" ? <MoodBoardScreen /> : null}
-          {stage === "awake" && screen === "todo" ? <TodoScreen /> : null}
-          {stage === "awake" && screen === "settings" ? <SettingsScreen /> : null}
+          {stage === "awake" && screen === "ideas" ? <IdeasScreen onBack={goHome} /> : null}
+          {stage === "awake" && screen === "mood" ? <MoodBoardScreen onBack={goHome} /> : null}
+          {stage === "awake" && screen === "todo" ? <TodoScreen onBack={goHome} /> : null}
+          {stage === "awake" && screen === "settings" ? <SettingsScreen onBack={goHome} /> : null}
         </section>
 
         {stage === "awake" ? (

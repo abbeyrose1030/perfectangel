@@ -50,11 +50,11 @@ The looping heart logo comes from `LOGO ANIMATION.mov`. The app uses web copies 
 
 This is a web app. After it is hosted, Paige can open it in Safari or Chrome and use **Add to Home Screen**. That comes in the last phase.
 
-## Mood Board, to-do, and settings
+## Ideas, Mood Board, to-do, and settings
 
-Mood Board is a lined diary. To-do holds checkboxes and smaller steps under each task. Settings can turn music on or off and switch among three color schemes.
+Ideas is a lined diary. Mood Board uses Pinterest's official board widget for a public board link. To-do holds checkboxes and smaller steps under each task. Settings can turn music on or off and switch among three color schemes.
 
-Ideas, diary pages, to-dos, the current song, volume, and color scheme stay on this device.
+The diary, Pinterest board link, to-dos, current song, volume, and color scheme stay on this device.
 
 ## Phase 1 limits
 

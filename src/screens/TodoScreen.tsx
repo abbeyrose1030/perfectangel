@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { BackButton } from "../components/BackButton";
 
 type Subtask = {
   id: string;
@@ -26,7 +27,7 @@ function readTodos(): Task[] {
   }
 }
 
-export function TodoScreen() {
+export function TodoScreen({ onBack }: { onBack: () => void }) {
   const [tasks, setTasks] = useState<Task[]>(readTodos);
   const [draft, setDraft] = useState("");
   const [subDrafts, setSubDrafts] = useState<Record<string, string>>({});
@@ -65,8 +66,7 @@ export function TodoScreen() {
   return (
     <div className="inner-screen">
       <div className="inner-heading">
-        <p className="lcd-kicker">to-do</p>
-        <h1>Check things off</h1>
+        <h1>To-do</h1>
       </div>
       <form className="capture-bar" onSubmit={addTask}>
         <label className="sr-only" htmlFor="todo-draft">
@@ -151,6 +151,7 @@ export function TodoScreen() {
           </li>
         ))}
       </ul>
+      <BackButton onBack={onBack} />
     </div>
   );
 }
